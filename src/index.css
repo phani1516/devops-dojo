@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dojo-bg-primary text-dojo-text-primary antialiased font-sans selection:bg-dojo-neon-emerald/30 selection:text-dojo-neon-emerald;
+  }
+}
+
+@layer components {
+  /* Scrollbar override for absolute dark mode */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dojo-bg-primary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dojo-surface-elevated rounded-full border border-dojo-bg-primary;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-dojo-text-secondary/50;
+  }
+
+  .glass-panel {
+    @apply bg-dojo-surface/80 backdrop-blur-xl border border-dojo-divider shadow-lg;
+  }
+
+  .glass-panel-elevated {
+    @apply bg-dojo-surface-elevated/90 backdrop-blur-xl border border-dojo-divider shadow-xl;
+  }
+}
+
+/* Hide scrollbar util */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
