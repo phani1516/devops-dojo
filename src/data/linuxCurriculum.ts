@@ -4,9 +4,15 @@ export interface SlideData {
     id: number;
     type: SlideType;
     title: string;
-    content: string;
+    content?: string;
     expectedCommand?: string;
     successOutput?: string;
+    learningObjective?: string;
+    conceptExplanation?: string;
+    syntax?: string;
+    examples?: string[];
+    commonMistakes?: string[];
+    successMessage?: string;
     hintData?: {
         question: string;
         options: string[];

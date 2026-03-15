@@ -1,14 +1,16 @@
 import { motion } from 'framer-motion';
-import { Terminal, Award, Zap, TrendingUp, Workflow, Boxes, ArrowRight, Play } from 'lucide-react';
+import { Terminal, Zap, ArrowRight, Play, Workflow, Boxes } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useDojoStore } from '../store/useDojoStore';
 
 export default function Home() {
     const navigate = useNavigate();
+    const { userProfile } = useDojoStore();
 
     const learningPaths = [
-        { title: 'CLI Fundamentals', desc: 'Master Linux & Git', icon: <Terminal className="w-6 h-6" />, color: 'neon-emerald', path: '/cli/linux' },
+        { title: 'CLI Fundamentals', desc: 'Master Linux & Git', icon: <Terminal className="w-6 h-6" />, color: 'neon-emerald', path: '/foundations/linux' },
         { title: 'CI/CD Pipelines', desc: 'Automate with Jenkins', icon: <Workflow className="w-6 h-6" />, color: 'neon-cyan', path: '/cicd/jenkins' },
-        { title: 'Containerization', desc: 'Docker & Kubernetes', icon: <Boxes className="w-6 h-6" />, color: 'purple-400', path: '/orch/docker' }
+        { title: 'Containerization', desc: 'Docker & Kubernetes', icon: <Boxes className="w-6 h-6" />, color: 'purple-400', path: '/containers/docker' }
     ];
 
     return (
@@ -36,7 +38,7 @@ export default function Home() {
 
                     <div className="flex items-center justify-center gap-4">
                         <button 
-                            onClick={() => navigate('/cli/linux')}
+                            onClick={() => navigate('/foundations/linux')}
                             className="bg-dojo-neon-emerald hover:bg-dojo-neon-glow text-[#0B1020] px-8 py-3.5 rounded-xl font-bold transition-all shadow-[0_0_20px_rgba(34,230,122,0.4)] flex items-center gap-2 group"
                         >
                             Start Learning Free
@@ -86,7 +88,7 @@ export default function Home() {
                     
                     {/* Continue Learning Card */}
                     <button 
-                        onClick={() => navigate('/cli/linux')}
+                        onClick={() => navigate('/foundations/linux')}
                         className="md:col-span-2 glass-panel p-6 rounded-2xl text-left hover:border-dojo-neon-emerald/50 group transition-all relative overflow-hidden flex items-center justify-between"
                     >
                         <div className="absolute top-0 right-0 w-64 h-64 bg-dojo-neon-emerald/5 rounded-full blur-[80px] group-hover:bg-dojo-neon-emerald/10 transition-colors pointer-events-none" />
@@ -104,14 +106,26 @@ export default function Home() {
 
                     {/* Quick Stats */}
                     <div className="glass-panel p-6 rounded-2xl flex flex-col justify-between">
-                        <p className="text-sm font-semibold text-dojo-text-secondary mb-4">Your Progress</p>
-                        <div className="flex items-end justify-between">
-                            <div>
-                                <p className="text-3xl font-bold text-white mb-1">3 <span className="text-sm text-dojo-text-secondary font-normal">Lessons</span></p>
-                                <p className="text-xs text-dojo-neon-cyan flex items-center gap-1"><TrendingUp className="w-3 h-3" /> +3 today</p>
+                        <p className="text-sm font-semibold text-dojo-text-secondary mb-4">Your Profile</p>
+                        <div className="flex flex-col gap-4">
+                            <div className="flex items-center justify-between">
+                                <div>
+                                    <p className="text-3xl font-bold text-white mb-1">{userProfile.xp.toLocaleString()}</p>
+                                    <p className="text-xs text-dojo-neon-emerald flex items-center gap-1 font-mono uppercase tracking-widest">Total XP</p>
+                                </div>
+                                <div className="w-12 h-12 rounded-full border-4 border-dojo-surface-elevated border-t-dojo-neon-emerald flex items-center justify-center">
+                                    <Zap className="w-5 h-5 text-dojo-neon-emerald" />
+                                </div>
                             </div>
-                            <div className="w-12 h-12 rounded-full border-4 border-dojo-surface-elevated border-t-dojo-neon-cyan flex items-center justify-center">
-                                <Award className="w-5 h-5 text-dojo-neon-cyan" />
+                            <div className="flex items-center justify-between border-t border-dojo-divider pt-4">
+                                <div>
+                                    <p className="text-xl font-bold text-white mb-0">Level {userProfile.level}</p>
+                                    <p className="text-xs text-dojo-text-secondary">Mission Rank: Apprentice</p>
+                                </div>
+                                <div className="text-right">
+                                    <p className="text-xl font-bold text-dojo-warning mb-0">{userProfile.streak}</p>
+                                    <p className="text-[10px] text-dojo-text-secondary uppercase">Streak</p>
+                                </div>
                             </div>
                         </div>
                     </div>
