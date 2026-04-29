@@ -18,7 +18,7 @@ export default function GitLessonShell() {
     const activeSlide = moduleData.slides.find(s => s.id === sId) || moduleData.slides[0];
     
     // === Global State ===
-    const { addXp, isSidebarOpen, setSidebarOpen } = useDojoStore();
+    const { addXp, isSidebarOpen, setSidebarOpen, completeModule, unlockModule } = useDojoStore();
 
     // === Progression State ===
     const [isSuccess, setIsSuccess] = useState(false);
@@ -48,20 +48,21 @@ export default function GitLessonShell() {
     // Smart navigation: handles slide-to-slide AND module-to-module transitions
     const handleNext = useCallback(() => {
         const isLastSlide = sId >= moduleData.slides.length;
-        
+
         if (isLastSlide) {
-            // Find the next module in the curriculum
-            const nextModule = gitCurriculum.find(m => m.id === mId + 1);
+            completeModule('git', mId);
+            const currentIdx = gitCurriculum.findIndex(m => m.id === mId);
+            const nextModule = currentIdx >= 0 ? gitCurriculum[currentIdx + 1] : null;
             if (nextModule) {
+                unlockModule('git', nextModule.id);
                 navigate(`/foundations/git/module/${nextModule.id}/slide/1`);
             } else {
-                // No more modules — go back to the map (curriculum complete!)
                 navigate('/foundations/git/map');
             }
         } else {
             navigate(`/foundations/git/module/${mId}/slide/${sId + 1}`);
         }
-    }, [mId, sId, moduleData.slides.length, navigate]);
+    }, [mId, sId, moduleData.slides.length, navigate, completeModule, unlockModule]);
 
     // Slides with expectedCommand require terminal success before advancing
     const slideRequiresCommand = (activeSlide.type === 'learn' || activeSlide.type === 'challenge') && !!activeSlide.expectedCommand;
@@ -76,8 +77,9 @@ export default function GitLessonShell() {
                 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
                 ${isMobile ? 'w-64 border-r border-[#30363D] bg-[#161B22] shadow-2xl' : ''}
             `}>
-                <GitSidebar 
-                    activeModuleId={mId} 
+                <GitSidebar
+                    activeModuleId={mId}
+                    isMobile={isMobile}
                     onCloseMobile={() => setSidebarOpen(false)}
                 />
             </div>
@@ -92,7 +94,7 @@ export default function GitLessonShell() {
 
             {/* Main Learning Arena */}
             <div className="flex-1 flex flex-col h-full min-w-0">
-                <LessonTopBar 
+                <LessonTopBar
                     moduleTitle={moduleData.title}
                     lessonTitle={`Slide ${sId}`}
                     progressPercent={Math.round((sId / moduleData.slides.length) * 100)}
@@ -100,6 +102,8 @@ export default function GitLessonShell() {
                     isMobile={isMobile}
                     onNext={handleNext}
                     canAdvance={canAdvance}
+                    mapPath="/foundations/git/map"
+                    mapLabel="Git Map"
                 />
                 
                 {/* Split-Screen responsive layout: col on mobile, row on desktop */}

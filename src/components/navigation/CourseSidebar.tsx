@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { BookOpen, CheckCircle2, Lock, X, ChevronRight } from 'lucide-react';
 import { linuxCurriculum } from '../../data/linuxCurriculum';
+import { useDojoStore } from '../../store/useDojoStore';
 
 interface CourseSidebarProps {
     activeModuleId?: number;
@@ -10,10 +11,9 @@ interface CourseSidebarProps {
 
 export default function CourseSidebar({ activeModuleId = 1, isMobile, onCloseMobile }: CourseSidebarProps) {
     const navigate = useNavigate();
-
-    // Mock global state for sidebar unlock progress
-    const unlockedModules = [1, 2, 3];
-    const completedModules = [1];
+    const { unlockedModules, completedModules } = useDojoStore(
+        (s) => s.courseProgress.linux
+    );
 
     const sidebarModules = linuxCurriculum.map(mod => ({
         id: mod.id,
@@ -24,7 +24,7 @@ export default function CourseSidebar({ activeModuleId = 1, isMobile, onCloseMob
     }));
 
     return (
-        <div className={`w-64 h-full bg-dojo-bg-primary border-r border-dojo-divider flex flex-col pt-[56px] lg:pt-0 ${isMobile ? 'fixed inset-y-0 left-0 z-50' : 'hidden lg:flex'}`}>
+        <div className="w-64 h-full bg-dojo-bg-primary border-r border-dojo-divider flex flex-col">
             
             {/* Header */}
             <div className="p-4 border-b border-dojo-divider bg-dojo-surface/50 relative">

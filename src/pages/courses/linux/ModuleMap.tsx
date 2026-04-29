@@ -1,12 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { Terminal, Shield, Cpu, Activity, PlayCircle, Lock, LayoutGrid, CheckCircle2, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
-
-// Mock progress state - this would come from a global store/context later
-const progressState = {
-    completedModules: [1], // Only module 1 is "done"
-    unlockedModules: [1, 2], // Modules 1 and 2 are playable
-};
+import { useDojoStore } from '../../../store/useDojoStore';
 
 const curriculumData = [
     {
@@ -54,6 +49,7 @@ const curriculumData = [
 
 export default function ModuleMap() {
     const navigate = useNavigate();
+    const progressState = useDojoStore((s) => s.courseProgress.linux);
 
     const containerVariants = {
         hidden: { opacity: 0 },

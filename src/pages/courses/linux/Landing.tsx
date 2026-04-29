@@ -21,8 +21,6 @@ export default function LinuxLanding() {
             <div className="flex items-center gap-2 text-sm text-dojo-text-secondary mb-12">
                 <span className="hover:text-white cursor-pointer transition-colors" onClick={() => navigate('/')}>Home</span>
                 <span>/</span>
-                <span className="hover:text-white cursor-pointer transition-colors" onClick={() => navigate('/learning-paths')}>Learning Paths</span>
-                <span>/</span>
                 <span className="text-dojo-neon-emerald">Linux CLI</span>
             </div>
 

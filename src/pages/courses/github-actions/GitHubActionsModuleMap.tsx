@@ -1,12 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { PlayCircle, ShieldCheck, LayoutGrid, CheckCircle2, Clock, Settings, Zap, Lock } from 'lucide-react';
 import { motion } from 'framer-motion';
-
-// Mock progress state
-const progressState: { completedModules: number[], unlockedModules: number[] } = {
-    completedModules: [],
-    unlockedModules: [1],
-};
+import { useDojoStore } from '../../../store/useDojoStore';
 
 const curriculumData = [
     {
@@ -40,6 +35,7 @@ const curriculumData = [
 
 export default function GitHubActionsModuleMap() {
     const navigate = useNavigate();
+    const progressState = useDojoStore((s) => s.courseProgress['github-actions']);
 
     const containerVariants = {
         hidden: { opacity: 0 },

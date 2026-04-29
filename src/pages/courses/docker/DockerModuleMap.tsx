@@ -1,14 +1,13 @@
 import { useNavigate } from 'react-router-dom';
 import { Box, Play, CheckCircle2, Lock, ChevronRight } from 'lucide-react';
-import DockerSidebar from '../../../components/navigation/DockerSidebar';
 import { dockerCurriculum } from '../../../data/dockerCurriculum';
+import { useDojoStore } from '../../../store/useDojoStore';
 
 export default function DockerModuleMap() {
     const navigate = useNavigate();
-
-    // Mock progress state
-    const unlockedModules = [1, 2, 3, 5, 16]; 
-    const completedModules: number[] = [];
+    const { unlockedModules, completedModules } = useDojoStore(
+        (s) => s.courseProgress.docker
+    );
 
     const calculateProgress = () => {
         if (completedModules.length === 0) return 0;
@@ -16,10 +15,8 @@ export default function DockerModuleMap() {
     };
 
     return (
-        <div className="flex h-screen w-full bg-[#0B1020] text-white overflow-hidden">
-            <DockerSidebar />
-            
-            <main className="flex-1 overflow-y-auto scrollbar-hide py-12 px-8 lg:px-16">
+        <div className="flex-1 w-full bg-[#0B1020] text-white overflow-y-auto scrollbar-hide">
+            <main className="py-12 px-6 sm:px-8 lg:px-16">
                 <div className="max-w-4xl mx-auto space-y-12">
                     
                     {/* Header */}

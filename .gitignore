@@ -1,4 +1,4 @@
-# Logs
+# --- Logs ---
 logs
 *.log
 npm-debug.log*
@@ -7,12 +7,13 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# --- Dependencies & build output ---
 node_modules
 dist
 dist-ssr
 *.local
 
-# Editor directories and files
+# --- Editor / IDE ---
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -23,17 +24,45 @@ dist-ssr
 *.sln
 *.sw?
 
-# Testing
+# --- Testing / coverage ---
 /coverage
 /.nyc_output
 
-# Environment
+# --- Environment files ---
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 
-# OS Files
+# --- OS files ---
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# --- Local agent / planning / scratch directories ---
+# These hold session-specific tooling state and planning notes that should
+# not be committed to the canonical repo.
+.agent/
+.claude/
+.planning/
+.cursor/
+.aider*
+.continue/
+.windsurf/
+.roo/
+.codex/
+
+# Internal planning / build notes
+build.md
+TODO.md
+NOTES.md
+SCRATCH.md
+*.scratch.md
+
+# Temporary tool artefacts
+tsc.log
+build.log
+*.tmp
+*.bak
+*~

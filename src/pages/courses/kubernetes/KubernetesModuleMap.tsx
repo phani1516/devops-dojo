@@ -1,14 +1,13 @@
 import { useNavigate } from 'react-router-dom';
 import { Server, Play, CheckCircle2, Lock, ChevronRight } from 'lucide-react';
-import KubernetesSidebar from '../../../components/navigation/KubernetesSidebar';
 import { kubernetesCurriculum } from '../../../data/kubernetesCurriculum';
+import { useDojoStore } from '../../../store/useDojoStore';
 
 export default function KubernetesModuleMap() {
     const navigate = useNavigate();
-
-    // Mock progress state
-    const unlockedModules = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 16]; 
-    const completedModules: number[] = [];
+    const { unlockedModules, completedModules } = useDojoStore(
+        (s) => s.courseProgress.kubernetes
+    );
 
     const calculateProgress = () => {
         if (completedModules.length === 0) return 0;
@@ -16,10 +15,8 @@ export default function KubernetesModuleMap() {
     };
 
     return (
-        <div className="flex h-screen w-full bg-[#0B1020] text-white overflow-hidden">
-            <KubernetesSidebar />
-            
-            <main className="flex-1 overflow-y-auto scrollbar-hide py-12 px-8 lg:px-16">
+        <div className="flex-1 w-full bg-[#0B1020] text-white overflow-y-auto scrollbar-hide">
+            <main className="py-12 px-6 sm:px-8 lg:px-16">
                 <div className="max-w-4xl mx-auto space-y-12">
                     
                     {/* Header */}

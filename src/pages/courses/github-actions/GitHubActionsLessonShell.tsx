@@ -5,29 +5,15 @@ import GitHubActionsSidebar from '../../../components/navigation/GitHubActionsSi
 import GitHubActionsWorkspace from '../../../components/workspace/GitHubActionsWorkspace';
 import TeachingPane from '../../../components/layout/TeachingPane';
 import { githubActionsCurriculum } from '../../../data/githubActionsCurriculum';
-
-// Mock Progress Hook
-const useProgress = () => {
-    const [progress, setProgress] = useState({
-        completedModules: [] as number[],
-        unlockedModules: [1],
-    });
-
-    const completeModule = (moduleId: number) => {
-        setProgress(prev => ({
-            completedModules: [...new Set([...prev.completedModules, moduleId])],
-            unlockedModules: [...new Set([...prev.unlockedModules, moduleId, moduleId + 1])]
-        }));
-    };
-
-    return { progress, completeModule };
-};
+import { useDojoStore } from '../../../store/useDojoStore';
 
 export default function GitHubActionsLessonShell() {
     const { moduleId, slideId } = useParams();
     const navigate = useNavigate();
-    const { progress, completeModule } = useProgress();
-    
+    const progress = useDojoStore((s) => s.courseProgress['github-actions']);
+    const completeModule = useDojoStore((s) => s.completeModule);
+    const unlockModule = useDojoStore((s) => s.unlockModule);
+
     const mId = moduleId ? parseInt(moduleId) : 1;
     const sIdx = slideId ? parseInt(slideId) - 1 : 0;
 
@@ -49,11 +35,12 @@ export default function GitHubActionsLessonShell() {
         if (sIdx < currentModule.slides.length - 1) {
             navigate(`/cicd/github-actions/module/${mId}/slide/${sIdx + 2}`);
         } else {
-            completeModule(mId);
+            completeModule('github-actions', mId);
             const currentModIndex = githubActionsCurriculum.findIndex(m => m.id === mId);
-            if (currentModIndex < githubActionsCurriculum.length - 1) {
-                const nextModId = githubActionsCurriculum[currentModIndex + 1].id;
-                navigate(`/cicd/github-actions/module/${nextModId}/slide/1`);
+            if (currentModIndex >= 0 && currentModIndex < githubActionsCurriculum.length - 1) {
+                const next = githubActionsCurriculum[currentModIndex + 1];
+                unlockModule('github-actions', next.id);
+                navigate(`/cicd/github-actions/module/${next.id}/slide/1`);
             } else {
                 navigate('/cicd/github-actions/map');
             }

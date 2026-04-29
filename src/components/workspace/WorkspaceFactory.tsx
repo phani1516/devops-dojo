@@ -49,7 +49,7 @@ const WorkspaceFactory: React.FC<WorkspaceFactoryProps> = ({
     
     case 'editor':
       return (
-        <div className="flex-1 flex flex-col items-center justify-center bg-[#0F1724] border border-dojo-border-soft rounded-xl m-4 overflow-hidden relative">
+        <div className="flex-1 flex flex-col items-center justify-center bg-[#0F1724] border border-dojo-divider rounded-xl m-4 overflow-hidden relative">
           <div className="absolute top-0 left-0 right-0 h-10 bg-[#161F2E] flex items-center px-4 border-b border-white/5">
              <div className="flex space-x-2">
                 <div className="w-3 h-3 rounded-full bg-[#FF6B6B]/40" />
@@ -67,14 +67,14 @@ const WorkspaceFactory: React.FC<WorkspaceFactoryProps> = ({
 
     case 'visual':
       return (
-        <div className="flex-1 flex flex-col items-center justify-center bg-dojo-bg-secondary border border-dojo-border-soft rounded-xl m-4 overflow-hidden">
+        <div className="flex-1 flex flex-col items-center justify-center bg-dojo-bg-secondary border border-dojo-divider rounded-xl m-4 overflow-hidden">
           <p className="text-dojo-neon-emerald font-mono animate-pulse">Visual mode: Cluster Orchestration view coming soon</p>
         </div>
       );
 
     case 'simulation':
       return (
-        <div className="flex-1 flex flex-col items-center justify-center bg-dojo-bg-secondary border border-dojo-border-soft rounded-xl m-4 overflow-hidden">
+        <div className="flex-1 flex flex-col items-center justify-center bg-dojo-bg-secondary border border-dojo-divider rounded-xl m-4 overflow-hidden">
           <p className="text-white font-mono animate-pulse">Simulation mode: Product-fidelity UI (Jenkins/GitHub) coming soon</p>
         </div>
       );
