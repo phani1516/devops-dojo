@@ -23,8 +23,18 @@ export default function AudioLessons() {
                     { id: 1, title: "The Philosophy of Everything is a File", duration: "12:45", category: "Linux Architectures", status: "Available" },
                     { id: 2, title: "Anatomy of an Outage: DNS Failure", duration: "18:20", category: "War Stories", status: "Available" },
                     { id: 3, title: "Why We Use Containers", duration: "15:10", category: "Docker Foundations", status: "Coming Soon" },
-                ].map((track) => (
-                    <div key={track.id} className="glass-panel p-4 rounded-xl flex items-center gap-4 hover:border-purple-500/50 transition-colors group cursor-pointer">
+                ].map((track) => {
+                    const isAvailable = track.status === 'Available';
+                    return (
+                    <div
+                        key={track.id}
+                        aria-disabled={!isAvailable}
+                        className={`glass-panel p-4 rounded-xl flex items-center gap-4 transition-colors group ${
+                            isAvailable
+                                ? 'hover:border-purple-500/50 cursor-pointer'
+                                : 'opacity-60 cursor-not-allowed'
+                        }`}
+                    >
                         <div className="w-12 h-12 bg-dojo-surface-elevated rounded-lg flex items-center justify-center shrink-0 border border-dojo-divider group-hover:border-purple-500/50 group-hover:bg-purple-500/10 transition-colors">
                             <Play className="w-5 h-5 text-dojo-text-secondary group-hover:text-purple-400 fill-current opacity-70 group-hover:opacity-100" />
                         </div>
@@ -42,7 +52,8 @@ export default function AudioLessons() {
                             <div className="text-xs text-dojo-text-secondary mt-1">{track.duration}</div>
                         </div>
                     </div>
-                ))}
+                    );
+                })}
             </div>
 
             <div className="mt-12 text-center">

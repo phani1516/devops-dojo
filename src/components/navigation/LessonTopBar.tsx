@@ -11,6 +11,8 @@ interface LessonTopBarProps {
     isMobile: boolean;
     onNext: () => void;
     canAdvance: boolean;
+    mapPath?: string;
+    mapLabel?: string;
 }
 
 export default function LessonTopBar({
@@ -20,7 +22,9 @@ export default function LessonTopBar({
     onMenuClick,
     isMobile,
     onNext,
-    canAdvance
+    canAdvance,
+    mapPath = '/foundations/linux/map',
+    mapLabel = 'Linux Map',
 }: LessonTopBarProps) {
     const navigate = useNavigate();
     const [audioEnabled, setAudioEnabled] = useState(false);
@@ -44,11 +48,11 @@ export default function LessonTopBar({
                     </button>
                 )}
                 
-                <span 
-                    onClick={() => navigate('/foundations/linux/map')}
+                <span
+                    onClick={() => navigate(mapPath)}
                     className="text-sm font-semibold text-dojo-text-secondary hover:text-white cursor-pointer transition-colors hidden sm:block"
                 >
-                    Linux Map
+                    {mapLabel}
                 </span>
                 <span className="text-dojo-text-secondary hidden sm:block">/</span>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">

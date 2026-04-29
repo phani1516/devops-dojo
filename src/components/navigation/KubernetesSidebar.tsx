@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { Server, CheckCircle2, Lock, X, ChevronRight } from 'lucide-react';
 import { kubernetesCurriculum } from '../../data/kubernetesCurriculum';
+import { useDojoStore } from '../../store/useDojoStore';
 
 interface KubernetesSidebarProps {
     activeModuleId?: number;
@@ -10,10 +11,9 @@ interface KubernetesSidebarProps {
 
 export default function KubernetesSidebar({ activeModuleId = 1, isMobile, onCloseMobile }: KubernetesSidebarProps) {
     const navigate = useNavigate();
-
-    // Mock global state for sidebar unlock progress
-    const unlockedModules = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 16]; 
-    const completedModules: number[] = [];
+    const { unlockedModules, completedModules } = useDojoStore(
+        (s) => s.courseProgress.kubernetes
+    );
 
     const sidebarModules = kubernetesCurriculum.map(mod => ({
         id: mod.id,
@@ -24,7 +24,7 @@ export default function KubernetesSidebar({ activeModuleId = 1, isMobile, onClos
     }));
 
     return (
-        <div className={`w-64 h-full bg-[#161B22] border-r border-[#30363D] flex flex-col pt-[56px] lg:pt-0 ${isMobile ? 'fixed inset-y-0 left-0 z-50' : 'hidden lg:flex'}`}>
+        <div className="w-64 h-full bg-[#161B22] border-r border-[#30363D] flex flex-col">
             
             {/* Header */}
             <div className="p-4 border-b border-[#30363D] bg-[#0D1117] relative">

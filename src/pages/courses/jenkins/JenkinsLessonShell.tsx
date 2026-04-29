@@ -5,17 +5,17 @@ import JenkinsSidebar from '../../../components/navigation/JenkinsSidebar';
 import TeachingPane from '../../../components/layout/TeachingPane';
 import WorkspaceFactory from '../../../components/workspace/WorkspaceFactory';
 import { jenkinsCurriculum } from '../../../data/jenkinsCurriculum';
+import { useDojoStore } from '../../../store/useDojoStore';
 import { Menu } from 'lucide-react';
 
 export default function JenkinsLessonShell() {
     const { moduleId, slideId } = useParams();
     const navigate = useNavigate();
     const [sidebarOpen, setSidebarOpen] = useState(false);
-    
-    const [progress, setProgress] = useState({
-        unlockedModules: [1, 2],
-        completedModules: [1]
-    });
+
+    const progress = useDojoStore((s) => s.courseProgress.jenkins);
+    const completeModule = useDojoStore((s) => s.completeModule);
+    const unlockModule = useDojoStore((s) => s.unlockModule);
 
     const mId = moduleId ? parseInt(moduleId) : 1;
     const sId = slideId ? parseInt(slideId) : 1;
@@ -34,17 +34,12 @@ export default function JenkinsLessonShell() {
         if (sIdx < currentModule.slides.length - 1) {
             navigate(`/cicd/jenkins/module/${mId}/slide/${sId + 1}`);
         } else {
+            completeModule('jenkins', mId);
             const currentModuleIndex = jenkinsCurriculum.findIndex(m => m.id === mId);
-            if (currentModuleIndex < jenkinsCurriculum.length - 1) {
-                const nextModule = jenkinsCurriculum[currentModuleIndex + 1];
-                if (!progress.unlockedModules.includes(nextModule.id)) {
-                    setProgress(prev => ({
-                        ...prev,
-                        unlockedModules: [...prev.unlockedModules, nextModule.id],
-                        completedModules: [...new Set([...prev.completedModules, mId])]
-                    }));
-                }
-                navigate(`/cicd/jenkins/module/${nextModule.id}/slide/1`);
+            if (currentModuleIndex >= 0 && currentModuleIndex < jenkinsCurriculum.length - 1) {
+                const next = jenkinsCurriculum[currentModuleIndex + 1];
+                unlockModule('jenkins', next.id);
+                navigate(`/cicd/jenkins/module/${next.id}/slide/1`);
             } else {
                 navigate('/cicd/jenkins/map');
             }

@@ -1,14 +1,13 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PlayCircle, CheckCircle2, Lock, LayoutGrid, ChevronRight, Cog } from 'lucide-react';
 import { jenkinsCurriculum } from '../../../data/jenkinsCurriculum';
+import { useDojoStore } from '../../../store/useDojoStore';
 
 export default function JenkinsModuleMap() {
     const navigate = useNavigate();
-    
-    // In a real app, this would come from a global state/Zustand store
-    const [unlockedModules] = useState<number[]>([1, 2]);
-    const [completedModules] = useState<number[]>([1]);
+    const { unlockedModules, completedModules } = useDojoStore(
+        (s) => s.courseProgress.jenkins
+    );
 
     const getSectionHeader = (index: number) => {
         if (index === 0) return { title: "Declarative Foundations", desc: "Understanding syntax and stages." };

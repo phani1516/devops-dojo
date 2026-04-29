@@ -273,7 +273,7 @@ export default function Quiz() {
                         disabled={selectedAnswer === null}
                         className={`px-8 py-3 rounded-xl font-bold transition-all ${
                             selectedAnswer !== null 
-                                ? 'bg-dojo-neon-cyan hover:bg-dojo-secondary-accent text-[#0B1020] shadow-[0_0_15px_rgba(41,199,255,0.3)]' 
+                                ? 'bg-dojo-neon-cyan hover:brightness-110 text-[#0B1020] shadow-[0_0_15px_rgba(41,199,255,0.3)]'
                                 : 'bg-dojo-surface-elevated text-dojo-text-secondary cursor-not-allowed border border-dojo-divider'
                         }`}
                     >

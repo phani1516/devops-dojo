@@ -73,13 +73,20 @@ export default function GlobalNav() {
         <header ref={navRef} className="h-16 shrink-0 border-b border-dojo-divider bg-dojo-surface/80 backdrop-blur-xl flex items-center justify-between px-6 z-50 relative shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
             
             {/* Logo */}
-            <NavLink to="/" className="flex items-center gap-3 w-48 group">
-                <div className="relative flex items-center justify-center w-10 h-10 rounded-full bg-dojo-surface-elevated border border-dojo-neon-emerald/30 shadow-[0_0_15px_rgba(34,230,122,0.15)] group-hover:shadow-[0_0_20px_rgba(34,230,122,0.3)] transition-shadow">
-                    <Terminal className="w-5 h-5 text-dojo-neon-emerald" />
-                </div>
-                <div>
-                    <h1 className="text-lg font-bold tracking-tight text-white group-hover:text-dojo-neon-emerald transition-colors">DEVOPS DOJO</h1>
-                </div>
+            <NavLink
+                to="/"
+                className="flex items-center justify-start w-48 shrink-0 group"
+                aria-label="DevOps Dojo home"
+            >
+                <img
+                    src="/logo.png"
+                    alt="DevOps Dojo"
+                    width={54}
+                    height={54}
+                    className="block h-[54px] w-[54px] shrink-0 object-contain drop-shadow-[0_0_14px_rgba(34,230,122,0.55)] group-hover:drop-shadow-[0_0_22px_rgba(34,230,122,0.85)] group-hover:scale-105 transition-all duration-300"
+                    loading="eager"
+                    decoding="async"
+                />
             </NavLink>
 
             {/* Main Navigation */}

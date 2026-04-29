@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { GitBranch, CheckCircle2, Lock, X, ChevronRight } from 'lucide-react';
 import { gitCurriculum } from '../../data/gitCurriculum';
+import { useDojoStore } from '../../store/useDojoStore';
 
 interface GitSidebarProps {
     activeModuleId?: number;
@@ -10,10 +11,9 @@ interface GitSidebarProps {
 
 export default function GitSidebar({ activeModuleId = 1, isMobile, onCloseMobile }: GitSidebarProps) {
     const navigate = useNavigate();
-
-    // Mock global state for sidebar unlock progress
-    const unlockedModules = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; // Unlock all for testing
-    const completedModules: number[] = [];
+    const { unlockedModules, completedModules } = useDojoStore(
+        (s) => s.courseProgress.git
+    );
 
     const sidebarModules = gitCurriculum.map(mod => ({
         id: mod.id,
@@ -24,7 +24,7 @@ export default function GitSidebar({ activeModuleId = 1, isMobile, onCloseMobile
     }));
 
     return (
-        <div className={`w-64 h-full bg-[#161B22] border-r border-[#30363D] flex flex-col pt-[56px] lg:pt-0 ${isMobile ? 'fixed inset-y-0 left-0 z-50' : 'hidden lg:flex'}`}>
+        <div className="w-64 h-full bg-[#161B22] border-r border-[#30363D] flex flex-col">
             
             {/* Header */}
             <div className="p-4 border-b border-[#30363D] bg-[#0D1117] relative">

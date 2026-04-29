@@ -1,17 +1,14 @@
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Server, Play, CheckCircle2, ShieldCheck, Activity } from 'lucide-react';
-import KubernetesSidebar from '../../../components/navigation/KubernetesSidebar';
 
 export default function KubernetesLanding() {
     const navigate = useNavigate();
 
     return (
-        <div className="flex h-screen w-full bg-[#0B1020] text-white overflow-hidden">
-            <KubernetesSidebar />
-            
-            <main className="flex-1 overflow-y-auto scrollbar-hide">
-                <div className="max-w-5xl mx-auto px-12 py-20 space-y-16">
+        <div className="flex-1 w-full bg-[#0B1020] text-white overflow-y-auto scrollbar-hide">
+            <main className="w-full">
+                <div className="max-w-5xl mx-auto px-6 lg:px-12 py-12 lg:py-20 space-y-16">
                     {/* Hero Section */}
                     <div className="space-y-6">
                         <motion.div 

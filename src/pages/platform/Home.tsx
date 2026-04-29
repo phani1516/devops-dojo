@@ -27,7 +27,7 @@ export default function Home() {
                         Platform V2.0 Now Live
                     </div>
 
-                    <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 text-white leading-tight">
+                    <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-6 text-white leading-tight break-words">
                         Master DevOps. <br/>
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-dojo-neon-emerald to-dojo-neon-cyan">Right in your browser.</span>
                     </h1>
@@ -44,7 +44,9 @@ export default function Home() {
                             Start Learning Free
                             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                         </button>
-                        <button className="bg-dojo-surface hover:bg-dojo-surface-elevated text-white border border-dojo-divider px-8 py-3.5 rounded-xl font-semibold transition-colors flex items-center gap-2">
+                        <button
+                            onClick={() => navigate('/foundations/linux/map')}
+                            className="bg-dojo-surface hover:bg-dojo-surface-elevated text-white border border-dojo-divider px-8 py-3.5 rounded-xl font-semibold transition-colors flex items-center gap-2">
                             View Curriculum
                         </button>
                     </div>
@@ -55,7 +57,7 @@ export default function Home() {
                      initial={{ opacity: 0, y: 40 }}
                      animate={{ opacity: 1, y: 0 }}
                      transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-                     className="mt-20 w-full max-w-5xl rounded-2xl overflow-hidden glass-panel-elevated shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-t-dojo-neon-emerald/30 border-l-dojo-neon-emerald/20 flex"
+                     className="mt-20 w-full max-w-5xl rounded-2xl overflow-hidden glass-panel-elevated shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-t-dojo-neon-emerald/30 border-l-dojo-neon-emerald/20 flex relative"
                 >
                     {/* Fake UI Header */}
                     <div className="h-8 bg-[#0B1020]/80 w-full absolute top-0 left-0 flex items-center px-4 gap-2 border-b border-dojo-divider">
